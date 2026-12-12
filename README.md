@@ -15,7 +15,7 @@ holds payment credentials, never decides whether a payment happened and never
 moves money. Vocabulary: [GLOSSARY.md](GLOSSARY.md); decisions:
 [docs/adr](docs/adr).
 
-Requires WordPress 7.2+ and PHP 8.4.1+, matching the newer GQ plugins, plus
+Requires WordPress 7.1+ and PHP 8.4.1+, matching the newer GQ plugins, plus
 WooCommerce 10.9+ and GQ eCommerce (`Requires Plugins: woocommerce,
 getquick-ecommerce`). GQ Payments is single-site only: network activation is
 refused. Its screen is **GETQUICK → Payments** (gq-config's menu), or
