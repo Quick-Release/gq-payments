@@ -137,8 +137,11 @@ add_action(
 add_filter(
 	'pre_http_request',
 	static function ( $response, $args, $url ) {
-		if ( defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			$log   = (array) get_option( 'gq_test_uninstall_http', [] );
+		// Core's own cron loopback on shutdown is not uninstall.php: it fires whenever an
+		// event happens to be due in the same WP-CLI process.
+		$core_cron = doing_action( 'shutdown' ) && str_contains( (string) $url, '/wp-cron.php' );
+		if ( defined( 'WP_UNINSTALL_PLUGIN' ) && ! $core_cron ) {
+			$log     = (array) get_option( 'gq_test_uninstall_http', [] );
 			// Record the callers too, so a failure names the code that made the request.
 			$callers = array_map(
 				static fn( array $frame ): string => ( $frame['class'] ?? '' ) . ( $frame['type'] ?? '' ) . $frame['function'] . ( isset( $frame['file'] ) ? ' @' . basename( $frame['file'] ) . ':' . ( $frame['line'] ?? '' ) : '' ),
