@@ -44,6 +44,7 @@ Composer/Bedrock installations can require getquick/gq-payments instead.
 == Changelog ==
 
 = Unreleased =
+* Fix: the inactive-plugin notice no longer loads translations before init, which printed a PHP notice on every request with WP_DEBUG on.
 * Connection Request, connection health and Eligible Methods on GETQUICK > Payments.
 * Site Key custody in GQ_PAYMENTS_SITE_KEY (with GQ_PAYMENTS_SITE_KEY_NEXT for replacement) or the database.
 * Hidden gq_payments gateway for the Store API checkout.

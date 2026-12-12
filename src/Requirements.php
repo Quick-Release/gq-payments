@@ -59,19 +59,19 @@ final class Requirements {
 	 * @param string[] $failures Requirement identifiers from failures().
 	 */
 	public function registerAdminNotice( array $failures ): void {
-		$messages = [
-			/* translators: %s: minimum WooCommerce version. */
-			'woocommerce' => sprintf( __( 'WooCommerce %s or later must be active', 'gq-payments' ), self::MINIMUM_WOOCOMMERCE ),
-			'single-site' => __( 'it must be activated per site, not network-wide', 'gq-payments' ),
-		];
-
 		add_action(
 			'admin_notices',
-			static function () use ( $failures, $messages ): void {
+			static function () use ( $failures ): void {
 				if ( ! current_user_can( 'activate_plugins' ) ) {
 					return;
 				}
 
+				// Translated here, not when registering: this runs on plugins_loaded, before init.
+				$messages = [
+					/* translators: %s: minimum WooCommerce version. */
+					'woocommerce' => sprintf( __( 'WooCommerce %s or later must be active', 'gq-payments' ), self::MINIMUM_WOOCOMMERCE ),
+					'single-site' => __( 'it must be activated per site, not network-wide', 'gq-payments' ),
+				];
 				$reasons = array_map( static fn( string $failure ): string => $messages[ $failure ] ?? $failure, $failures );
 
 				echo '<div class="notice notice-error"><p>';
