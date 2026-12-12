@@ -72,7 +72,8 @@ final class Requirements {
 					'woocommerce' => sprintf( __( 'WooCommerce %s or later must be active', 'gq-payments' ), self::MINIMUM_WOOCOMMERCE ),
 					'single-site' => __( 'it must be activated per site, not network-wide', 'gq-payments' ),
 				];
-				$reasons = array_map( static fn( string $failure ): string => $messages[ $failure ] ?? $failure, $failures );
+
+				$reasons =array_map( static fn( string $failure ): string => $messages[ $failure ] ?? $failure, $failures );
 
 				echo '<div class="notice notice-error"><p>';
 				echo esc_html(
