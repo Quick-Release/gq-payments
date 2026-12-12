@@ -73,7 +73,7 @@ final class Requirements {
 					'single-site' => __( 'it must be activated per site, not network-wide', 'gq-payments' ),
 				];
 
-				$reasons =array_map( static fn( string $failure ): string => $messages[ $failure ] ?? $failure, $failures );
+				$reasons = array_map( static fn( string $failure ): string => $messages[ $failure ] ?? $failure, $failures );
 
 				echo '<div class="notice notice-error"><p>';
 				echo esc_html(
