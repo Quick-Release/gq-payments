@@ -334,9 +334,12 @@ emulates the restricted-REST gate, which these options toggle:
 - `gq_test_public_rest_routes`: extra allow-list entries.
 
 CI runs the site suite under legacy and HPOS order storage, on WordPress
-7.1.4 only. GETQUICK supports only the latest WordPress release, so the test
+7.2 only. GETQUICK supports only the latest WordPress release, so the test
 core in `.wp-env.json` and `tests/e2e/multisite/.wp-env.json` is bumped whenever
 WordPress ships a release, and `Requires at least` follows its minor.
+Both configs set `WP_MEMORY_LIMIT` to 256M. WordPress raises PHP's limit to it,
+which WP-CLI needs: on WordPress 7.2 with WooCommerce, `wp wc hpos sync` peaks
+just above the container's default 128M.
 
 To run a second environment alongside the default one, put the ports in a
 git-ignored `.wp-env.override.json`, for example

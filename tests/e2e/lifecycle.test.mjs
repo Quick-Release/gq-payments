@@ -97,6 +97,7 @@ describe('uninstall', () => {
       attempt: 'attempt-1',
       notes: ['Payment State 3 applied (attempt attempt-1).'],
     });
-    assert.equal((await site.wp('option', 'get', 'gq_test_uninstall_http')).ok, false, 'uninstall made HTTP requests');
+    const uninstallHttp = await site.wp('option', 'get', 'gq_test_uninstall_http', '--format=json');
+    assert.equal(uninstallHttp.ok, false, `uninstall made HTTP requests: ${uninstallHttp.stdout}`);
   });
 });

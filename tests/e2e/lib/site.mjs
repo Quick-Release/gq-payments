@@ -62,7 +62,10 @@ export function site({ config, url }) {
     });
     remember(response);
     if (response.status !== 302) {
-      throw new Error(`Login as ${username} failed with HTTP ${response.status}`);
+      // Show why: a login error, or PHP output that sent headers before the redirect.
+      const text = (await response.text()).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const reason = text.match(/(?:Error|Warning|Notice|Deprecated|Fatal error)\b.{0,400}/)?.[0] ?? text.slice(0, 400);
+      throw new Error(`Login as ${username} failed with HTTP ${response.status}: ${reason}`);
     }
 
     /** GET by default; pass { form } to POST it url-encoded. Redirects are not followed. */
