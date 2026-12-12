@@ -1,6 +1,6 @@
 === GQ Payments ===
 Tags: payments, getquick, woocommerce
-Requires at least: 7.1
+Requires at least: 7.2
 Requires PHP: 8.4.1
 Requires Plugins: woocommerce, getquick-ecommerce
 WC requires at least: 10.9
@@ -26,7 +26,7 @@ never decides whether a payment happened and never moves money.
   made in Banquinha.
 * All traffic with the Payment Service is signed with Ed25519.
 
-Requirements: WordPress 7.1+, PHP 8.4.1+, WooCommerce 10.9+ and GQ eCommerce.
+Requirements: WordPress 7.2+, PHP 8.4.1+, WooCommerce 10.9+ and GQ eCommerce.
 Single sites only (network activation is refused). Works with HPOS and legacy
 order storage.
 
@@ -44,6 +44,7 @@ Composer/Bedrock installations can require getquick/gq-payments instead.
 == Changelog ==
 
 = Unreleased =
+* Requires WordPress 7.2, the latest release.
 * Connection Request, connection health and Eligible Methods on GETQUICK > Payments.
 * Site Key custody in GQ_PAYMENTS_SITE_KEY (with GQ_PAYMENTS_SITE_KEY_NEXT for replacement) or the database.
 * Hidden gq_payments gateway for the Store API checkout.
