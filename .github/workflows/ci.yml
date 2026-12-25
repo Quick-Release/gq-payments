@@ -75,3 +75,29 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  remote-uploads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+      - name: Fetch GQ Config and its bucket fixtures
+        env:
+          GH_TOKEN: ${{ secrets.GQ_PLUGINS_READ_TOKEN }}
+        run: |
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' clone \
+            --depth 1 --branch v0.6.2 https://github.com/Quick-Release/gq-config.git "$RUNNER_TEMP/gq-config"
+      - name: Customer requests with remote uploads
+        env:
+          GQ_PLUGINS_DIR: ${{ runner.temp }}
+        run: npm run test:remote-uploads

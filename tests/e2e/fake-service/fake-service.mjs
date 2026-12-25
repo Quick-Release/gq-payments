@@ -21,7 +21,7 @@ const tls = (name) => readFileSync(new URL(`./tls/${name}`, import.meta.url));
  * Starts the fake.
  *
  * @param {object} [options]
- * @param {number} [options.port]    Port on all interfaces (default GQ_TEST_FAKE_SERVICE_PORT or 9443; the test mu-plugin allows it).
+ * @param {number} [options.port]    Port on all interfaces (0 picks a free port, default GQ_TEST_FAKE_SERVICE_PORT or 9443; the test mu-plugin allows it).
  * @param {string} [options.siteUrl] WordPress base URL for callSite() (default WP_BASE_URL or http://localhost:8988).
  */
 export async function startFakeService({ port = DEFAULT_PORT, siteUrl = process.env.WP_BASE_URL ?? 'http://localhost:8988' } = {}) {
@@ -77,6 +77,8 @@ export async function startFakeService({ port = DEFAULT_PORT, siteUrl = process.
     server.once('error', reject);
     server.listen(port, '0.0.0.0', resolve);
   });
+
+  port = server.address().port;
 
   /** Builds a signed request to the site's REST API without sending it. */
   function signRequest({
