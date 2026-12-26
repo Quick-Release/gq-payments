@@ -301,6 +301,17 @@ npm run test:browser          # admin screen (Playwright)
 npm run env:destroy && npm run env:destroy:multisite
 ```
 
+Run `npm run test:remote-uploads` separately with Docker Compose, Composer and
+SSH read access to GQ Config. To use a local clone, set `GQ_PLUGINS_DIR` to
+the directory containing `gq-config` with tag `v0.6.2`. CI uses the Actions
+secret `GQ_PLUGINS_READ_TOKEN` with read access to that repository.
+
+The test creates a disposable shop on a random port with GQ Config active,
+S3 Uploads pointing to a counting bucket and the fake Payment Service.
+Cart, checkout, Order Snapshot and paid Payment State must leave the bucket
+log unchanged. A second checkout restores WooCommerce log storage under
+uploads to prove the counter sees requests.
+
 `tests/fixtures/signing.json` holds **test-only** keys and signing vectors:
 genuine requests in both directions (including current and next Service Keys)
 and `rejections`, requests every verifier must refuse (tampered body, wrong

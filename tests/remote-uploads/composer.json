@@ -1,0 +1,12 @@
+{
+  "name": "getquick/payments-remote-uploads-test",
+  "repositories": [
+    { "type": "composer", "url": "https://repo.wp-packages.org", "only": ["wp-plugin/*"] }
+  ],
+  "require": {
+    "roots/wordpress-full": "7.2",
+    "wp-plugin/woocommerce": "11.4.1",
+    "humanmade/s3-uploads": "3.0.14"
+  },
+  "config": { "allow-plugins": false, "platform": { "php": "8.4.1" } }
+}

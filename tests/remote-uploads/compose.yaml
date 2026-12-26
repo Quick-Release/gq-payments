@@ -1,0 +1,20 @@
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: shop
+      MARIADB_USER: shop
+      MARIADB_PASSWORD: disposable
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 1s
+      retries: 60
+  shop:
+    image: wordpress:cli-php8.4
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    entrypoint: ["sleep", "infinity"]
+    ports: ["127.0.0.1::8080"]
+    volumes:
+      - ${PACKAGES}:/packages/gq-s3-uploads:ro
+      - ../../:/checkout:ro

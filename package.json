@@ -12,6 +12,7 @@
     "env:storage:hpos": "node tests/e2e/select-storage.mjs hpos",
     "env:storage:legacy": "node tests/e2e/select-storage.mjs legacy",
     "test:node": "node --test tests/node/*.test.mjs",
+    "test:remote-uploads": "bash tests/remote-uploads/run.sh",
     "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
     "test:browser": "playwright test",
     "env:start:multisite": "wp-env --config tests/e2e/multisite/.wp-env.json start",
