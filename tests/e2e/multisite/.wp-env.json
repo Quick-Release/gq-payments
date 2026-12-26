@@ -13,6 +13,7 @@
     "wp-content/mu-plugins": "./tests/e2e/mu-plugins"
   },
   "config": {
-    "WP_ENVIRONMENT_TYPE": "local"
+    "WP_ENVIRONMENT_TYPE": "local",
+    "WP_MEMORY_LIMIT": "256M"
   }
 }

@@ -74,7 +74,9 @@ describe('uninstall', () => {
 
     await site.wpOk('plugin', 'deactivate', 'gq-payments');
     // --skip-delete: the plugin directory is this checkout, mounted into the site.
-    await site.wpOk('plugin', 'uninstall', 'gq-payments', '--skip-delete');
+    // WordPress can spawn a cron loopback at shutdown while WP_UNINSTALL_PLUGIN is still defined.
+    // Suppress that background request only for this command so all uninstall HTTP stays observable.
+    await site.wpOk('plugin', 'uninstall', 'gq-payments', '--skip-delete', "--exec=define('DISABLE_WP_CRON', true);");
 
     assert.equal((await site.wp('option', 'get', 'gq_payments_site_id')).ok, false);
     assert.equal((await site.wp('transient', 'get', 'gq_payments_eligible_methods')).stdout, '');
