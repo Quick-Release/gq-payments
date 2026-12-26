@@ -96,7 +96,7 @@ test('warns when the Site Key is stored in the database', async ({ page }) => {
 
   await page.goto('/wp-admin/admin.php?page=gq-payments');
 
-  await expect(page.locator('.notice-warning')).toContainText('The Site Key is stored in the WordPress database, which is the weaker choice');
+  await expect(page.locator('.notice-warning.gq-payments-key-warning')).toContainText('The Site Key is stored in the WordPress database, which is the weaker choice');
 });
 
 test('links to Banquinha without credentials', async ({ page }) => {
